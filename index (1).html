@@ -1,1038 +1,1352 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
- <title> Bost Teacher Youtube  </title>
-<link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<style>
-:root {
-  --primary: #8B5CF6;
-  --primary-dark: #7C3AED;
-  --secondary: #10B981;
-  --accent: #F59E0B;
-  --dark-bg: #121826;
-  --card-bg: #1E293B;
-  --text-light: #F1F5F9;
-  --text-dim: #94A3B8;
-  --shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-  --shadow-3d: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Segoe UI", sans-serif;
-}
-
-body {
-  background: linear-gradient(135deg, var(--dark-bg), #0F172A);
-  color: var(--text-light);
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-/* 3D Background Elements */
-.bg-elements {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.floating-coin {
-  position: absolute;
-  width: 60px;
-  height: 60px;
-  background: linear-gradient(145deg, var(--accent), #D97706);
-  border-radius: 50%;
-  box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
-  animation: float 15s infinite linear;
-  opacity: 0.7;
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(100vh) rotate(0deg);
-    opacity: 0;
-  }
-  10% {
-    opacity: 0.7;
-  }
-  90% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(-100px) rotate(360deg);
-    opacity: 0;
-  }
-}
-
-.floating-coin:nth-child(1) { left: 10%; animation-delay: 0s; }
-.floating-coin:nth-child(2) { left: 20%; animation-delay: 2s; }
-.floating-coin:nth-child(3) { left: 30%; animation-delay: 4s; }
-.floating-coin:nth-child(4) { left: 40%; animation-delay: 6s; }
-.floating-coin:nth-child(5) { left: 50%; animation-delay: 8s; }
-.floating-coin:nth-child(6) { left: 60%; animation-delay: 10s; }
-.floating-coin:nth-child(7) { left: 70%; animation-delay: 12s; }
-.floating-coin:nth-child(8) { left: 80%; animation-delay: 14s; }
-
-.app-container {
-  max-width: 480px;
-  margin: 0 auto;
-  background: linear-gradient(165deg, #1E293B, #0F172A);
-  min-height: 100vh;
-  position: relative;
-  z-index: 1;
-  box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
-}
-
-/* Header with 3D Effect */
-.header-3d {
-  background: linear-gradient(145deg, var(--primary), var(--primary-dark));
-  padding: 25px 20px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
-  border-radius: 0 0 25px 25px;
-}
-
-.header-3d::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-}
-
-.user-info {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  margin-bottom: 15px;
-}
-
-.user-avatar {
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  border: 3px solid rgba(255,255,255,0.3);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-  position: relative;
-  overflow: hidden;
-}
-
-.user-avatar::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 100%;
-  background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
-}
-
-.user-details {
-  text-align: left;
-}
-
-.user-name {
-  font-size: 20px;
-  font-weight: 700;
-  margin-bottom: 5px;
-  background: linear-gradient(135deg, #ffffff, #e0e0e0);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.user-id {
-  font-size: 14px;
-  color: rgba(255,255,255,0.8);
-  margin-bottom: 8px;
-}
-
-.balance-display {
-  background: rgba(255,255,255,0.1);
-  padding: 12px 20px;
-  border-radius: 15px;
-  display: inline-block;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.1);
-}
-
-.balance-label {
-  font-size: 14px;
-  color: rgba(255,255,255,0.8);
-  margin-bottom: 5px;
-}
-
-.balance-amount {
-  font-size: 28px;
-  font-weight: 800;
-  background: linear-gradient(135deg, #ffffff, var(--accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Content Area */
-.content {
-  padding: 20px;
-  position: relative;
-  z-index: 1;
-}
-
-/* View Management */
-.view {
-  display: none;
-  animation: slideIn 0.4s ease-out;
-}
-
-@keyframes slideIn {
-  from { 
-    opacity: 0; 
-    transform: translateY(20px) perspective(1000px) rotateX(5deg);
-  }
-  to { 
-    opacity: 1; 
-    transform: translateY(0) perspective(1000px) rotateX(0);
-  }
-}
-
-#task-view {
-  display: block;
-}
-
-/* 3D Card Design */
-.card-3d {
-  background: linear-gradient(145deg, var(--card-bg), #1a2438);
-  padding: 25px;
-  border-radius: 20px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow-3d);
-  border: 1px solid rgba(255,255,255,0.05);
-  transform-style: preserve-3d;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.card-3d:hover {
-  transform: translateY(-5px) rotateX(5deg);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
-}
-
-.card-3d::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--primary), var(--secondary));
-  border-radius: 20px 20px 0 0;
-}
-
-.card-title {
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 15px;
-  color: var(--text-light);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.card-title i {
-  color: var(--primary);
-}
-
-/* Task Items */
-.task-item {
-  background: rgba(255,255,255,0.05);
-  padding: 15px;
-  border-radius: 15px;
-  margin-bottom: 15px;
-  border: 1px solid rgba(255,255,255,0.1);
-  transition: all 0.3s ease;
-  transform: translateZ(10px);
-}
-
-.task-item:hover {
-  transform: translateY(-5px) translateZ(15px);
-  background: rgba(255,255,255,0.08);
-}
-
-.task-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.task-name {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text-light);
-}
-
-.task-reward {
-  background: linear-gradient(145deg, var(--secondary), #059669);
-  color: white;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: 600;
-  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
-}
-
-.task-description {
-  font-size: 14px;
-  color: var(--text-dim);
-  margin-bottom: 15px;
-}
-
-/* 3D Buttons */
-.btn-3d {
-  width: 100%;
-  padding: 16px;
-  font-size: 16px;
-  font-weight: 700;
-  border: none;
-  border-radius: 15px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  background: linear-gradient(145deg, var(--primary), var(--primary-dark));
-  color: white;
-  box-shadow: 
-    0 10px 20px rgba(139, 92, 246, 0.3),
-    inset 0 1px 0 rgba(255,255,255,0.2);
-  position: relative;
-  overflow: hidden;
-  transform-style: preserve-3d;
-}
-
-.btn-3d::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-  transition: left 0.5s ease;
-}
-
-.btn-3d:hover {
-  transform: translateY(-5px) translateZ(10px);
-  box-shadow: 
-    0 15px 30px rgba(139, 92, 246, 0.4),
-    inset 0 1px 0 rgba(255,255,255,0.3);
-}
-
-.btn-3d:hover::before {
-  left: 100%;
-}
-
-.btn-3d:active {
-  transform: translateY(0) scale(0.98);
-}
-
-.btn-success {
-  background: linear-gradient(145deg, var(--secondary), #059669);
-  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
-}
-
-.btn-success:hover {
-  box-shadow: 0 15px 30px rgba(16, 185, 129, 0.4);
-}
-
-.btn-accent {
-  background: linear-gradient(145deg, var(--accent), #D97706);
-  box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
-}
-
-.btn-accent:hover {
-  box-shadow: 0 15px 30px rgba(245, 158, 11, 0.4);
-}
-
-/* Input Groups */
-.input-group {
-  margin-bottom: 20px;
-  text-align: left;
-}
-
-.input-label {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--text-dim);
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.input-3d {
-  width: 100%;
-  padding: 16px;
-  border-radius: 12px;
-  border: 2px solid rgba(255,255,255,0.1);
-  background: rgba(255,255,255,0.05);
-  color: var(--text-light);
-  font-size: 16px;
-  transition: all 0.3s ease;
-  box-shadow: inset 0 2px 10px rgba(0,0,0,0.1);
-}
-
-.input-3d:focus {
-  outline: none;
-  border-color: var(--primary);
-  box-shadow: 
-    inset 0 2px 10px rgba(0,0,0,0.1),
-    0 0 0 3px rgba(139, 92, 246, 0.1);
-}
-
-/* Stats Grid */
-.stats-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
-  margin-top: 20px;
-}
-
-.stat-item {
-  background: rgba(255,255,255,0.05);
-  padding: 15px;
-  border-radius: 15px;
-  border: 1px solid rgba(255,255,255,0.1);
-  transition: all 0.3s ease;
-  transform: translateZ(10px);
-  text-align: center;
-}
-
-.stat-item:hover {
-  transform: translateY(-5px) translateZ(15px);
-  background: rgba(255,255,255,0.08);
-}
-
-.stat-value {
-  font-size: 24px;
-  font-weight: 700;
-  margin-bottom: 5px;
-  color: #ffffff;
-}
-
-.stat-label {
-  font-size: 12px;
-  color: var(--text-dim);
-}
-
-/* Referral Link */
-.referral-link {
-  background: rgba(255,255,255,0.05);
-  padding: 16px;
-  border-radius: 12px;
-  word-wrap: break-word;
-  border: 2px dashed rgba(255,255,255,0.2);
-  margin-top: 15px;
-  cursor: pointer;
-  color: #e0e0e0;
-  transition: all 0.3s ease;
-  text-align: left;
-  font-size: 14px;
-}
-
-.referral-link:hover {
-  background: rgba(255,255,255,0.08);
-  border-color: var(--primary);
-}
-
-/* Footer Navigation */
-.footer-nav {
-  display: flex;
-  background: linear-gradient(145deg, var(--card-bg), #1a2438);
-  padding: 12px 10px;
-  border-top: 1px solid rgba(255,255,255,0.05);
-  box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
-  position: sticky;
-  bottom: 0;
-  z-index: 10;
-}
-
-.nav-btn {
-  flex: 1;
-  background: none;
-  border: none;
-  color: var(--text-dim);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 8px 5px;
-  border-radius: 12px;
-  transition: all 0.3s ease;
-  position: relative;
-}
-
-.nav-btn.active {
-  color: var(--primary);
-  transform: translateY(-5px);
-}
-
-.nav-btn.active::before {
-  content: '';
-  position: absolute;
-  top: -5px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 6px;
-  height: 6px;
-  background: var(--primary);
-  border-radius: 50%;
-}
-
-.nav-btn:hover:not(.active) {
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
-.nav-icon {
-  width: 28px;
-  height: 28px;
-  margin-bottom: 4px;
-  background: linear-gradient(145deg, var(--primary), var(--primary-dark));
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
-  transition: all 0.3s ease;
-}
-
-.nav-btn.active .nav-icon {
-  transform: scale(1.1);
-  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
-}
-
-/* Status Messages */
-.status-message {
-  position: fixed;
-  bottom: 80px;
-  left: 50%;
-  transform: translateX(-50%) translateZ(50px);
-  width: 90%;
-  max-width: 380px;
-  padding: 16px 20px;
-  border-radius: 15px;
-  font-weight: 600;
-  display: none;
-  animation: slideInUp 0.3s ease;
-  z-index: 1000;
-  backdrop-filter: blur(10px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-}
-
-@keyframes slideInUp {
-  from { 
-    opacity: 0; 
-    transform: translateX(-50%) translateY(20px) translateZ(50px);
-  }
-  to { 
-    opacity: 1; 
-    transform: translateX(-50%) translateY(0) translateZ(50px);
-  }
-}
-
-.status-success {
-  display: block;
-  background: rgba(16, 185, 129, 0.9);
-  border-left: 5px solid var(--secondary);
-  color: white;
-}
-
-.status-error {
-  display: block;
-  background: rgba(239, 68, 68, 0.9);
-  border-left: 5px solid #EF4444;
-  color: white;
-}
-
-.status-info {
-  display: block;
-  background: rgba(59, 130, 246, 0.9);
-  border-left: 5px solid #3B82F6;
-  color: white;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Earning Pro - Full HTML</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card2: #111827;
+      --text: #ffffff;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --border: #334155;
+    }
+
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card2: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --border: #cbd5e1;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      transition: .3s;
+    }
+
+    .container {
+      max-width: 1250px;
+      margin: auto;
+      padding: 16px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--card), var(--bg));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .header h1 {
+      color: var(--primary);
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary { background: var(--primary); color: #00111a; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-danger { background: var(--danger); color: white; }
+    .btn-warning { background: var(--warning); color: white; }
+    .btn-dark { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+
+    .notice {
+      background: rgba(56,189,248,.08);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .stats {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .stat-card {
+      text-align: center;
+    }
+
+    .stat-card h2 {
+      font-size: 28px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .stat-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section h3 {
+      color: var(--primary);
+      margin-bottom: 14px;
+      font-size: 22px;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .task {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .task h4 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .task p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .task-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ad-box {
+      margin-top: 14px;
+      border: 2px dashed var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      background: rgba(56,189,248,.04);
+      color: var(--muted);
+      text-align: center;
+      overflow: auto;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card2);
+      color: var(--text);
+      outline: none;
+      resize: vertical;
+    }
+
+    textarea {
+      min-height: 110px;
+    }
+
+    .history-list, .admin-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .history-item, .admin-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--card2);
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .success-box, .error-box {
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .success-box {
+      background: rgba(34,197,94,.12);
+      color: #86efac;
+      border: 1px solid rgba(34,197,94,.25);
+    }
+
+    .error-box {
+      background: rgba(239,68,68,.12);
+      color: #fecaca;
+      border: 1px solid rgba(239,68,68,.25);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 6px;
+    }
+
+    .badge-success {
+      background: rgba(34,197,94,.15);
+      color: #86efac;
+    }
+
+    .badge-warning {
+      background: rgba(245,158,11,.15);
+      color: #fcd34d;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 10px;
+      font-size: 14px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-content {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .modal-content h3 {
+      margin-bottom: 14px;
+      color: var(--primary);
+    }
+
+    .close-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .code-preview {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    @media (max-width: 1000px) {
+      .three-col {
+        grid-template-columns: 1fr;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header h1 {
+        font-size: 24px;
+      }
+      .section h3 {
+        font-size: 18px;
+      }
+      .task h4 {
+        font-size: 16px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="bg-elements">
-  <div class="floating-coin"></div>
-  <div class="floating-coin"></div>
-  <div class="floating-coin"></div>
-  <div class="floating-coin"></div>
-  <div class="floating-coin"></div>
-  <div class="floating-coin"></div>
-  <div class="floating-coin"></div>
-  <div class="floating-coin"></div>
-</div>
 
-<div class="app-container">
-  <!-- Header -->
-  <div class="header-3d">
-    <div class="user-info">
-      <div class="user-avatar">
-        <img id="userPhoto" src="https://i.ibb.co/0jqHpnp/profile.png" alt="user" style="width:100%;height:100%;border-radius:50%;">
-      </div>
-      <div class="user-details">
-        <div class="user-name" id="username">Guest User</div>
-        <div class="user-id" id="userid">@guest</div>
-        <div class="balance-display">
-          <div class="balance-label">Current Balance</div>
-          <div class="balance-amount">$<span id="balance">0.00</span></div>
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="container">
 
-  <!-- Content Area -->
-  <div class="content">
-    <!-- Task View -->
-    <div id="task-view" class="view">
-      <div class="card-3d">
-        <div class="card-title">
-          <i class="ri-briefcase-fill"></i>
-          Available Tasks
+    <!-- Header -->
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <h1 id="appTitle">💸 Task Earning Pro</h1>
+          <p id="appDesc">Complete tasks, manage ads, earn coins, and use the admin demo panel.</p>
         </div>
-        
-        <div class="task-item">
-          <div class="task-header">
-            <div class="task-name">Watch Advertisement</div>
-            <div class="task-reward">+$0.50</div>
-          </div>
-          <div class="task-description">Watch a short video advertisement to earn money</div>
-          <button class="btn-3d btn-accent" onclick="completeTask('ad')">
-            <i class="ri-play-circle-fill" style="margin-right:8px;"></i>
-            Watch Ad & Earn
-          </button>
-        </div>
-        
-        <div class="task-item">
-          <div class="task-header">
-            <div class="task-name">Telegram Channel Task</div>
-            <div class="task-reward">+$1.00</div>
-          </div>
-          <div class="task-description">Join our Telegram channel and get rewarded</div>
-          <button class="btn-3d" onclick="completeTask('telegram')">
-            <i class="ri-send-plane-fill" style="margin-right:8px;"></i>
-            Join Channel & Earn
-          </button>
-        </div>
-        
-        <div class="task-item">
-          <div class="task-header">
-            <div class="task-name">Complete Survey</div>
-            <div class="task-reward">+$2.00</div>
-          </div>
-          <div class="task-description">Answer a few questions in our quick survey</div>
-          <button class="btn-3d btn-success" onclick="completeTask('survey')">
-            <i class="ri-questionnaire-fill" style="margin-right:8px;"></i>
-            Start Survey
-          </button>
+
+        <div class="controls">
+          <button class="btn btn-primary" onclick="openModal('loginModal')" id="loginBtn">Login</button>
+          <button class="btn btn-success" onclick="openModal('registerModal')" id="registerBtn">Register</button>
+          <button class="btn btn-dark" onclick="toggleLanguage()" id="langBtn">বাংলা</button>
+          <button class="btn btn-warning" onclick="toggleTheme()" id="themeBtn">Light</button>
+          <button class="btn btn-danger" onclick="toggleAdminPanel()" id="adminBtn">Admin</button>
         </div>
       </div>
     </div>
 
-    <!-- Withdraw View -->
-    <div id="withdraw-view" class="view">
-      <div class="card-3d">
-        <div class="card-title">
-          <i class="ri-wallet-3-fill"></i>
-          Withdraw Earnings
+    <!-- Notice -->
+    <div class="notice" id="noticeText">
+      ⚠️ Full HTML demo with browser-saved admin settings. This is not server-side PHP/MySQL. Ads, rewards, and settings are saved in this browser only.
+    </div>
+
+    <!-- Stats -->
+    <div class="grid stats">
+      <div class="card stat-card">
+        <h2 id="userCoins">0</h2>
+        <p id="coinsLabel">Total Coins</p>
+      </div>
+      <div class="card stat-card">
+        <h2 id="taskDone">0</h2>
+        <p id="tasksLabel">Tasks Completed</p>
+      </div>
+      <div class="card stat-card">
+        <h2 id="userBalance">৳0.00</h2>
+        <p id="balanceLabel">Estimated Balance</p>
+      </div>
+      <div class="card stat-card">
+        <h2 id="refCount">0</h2>
+        <p id="refLabel">Referrals</p>
+      </div>
+    </div>
+
+    <!-- Tasks -->
+    <div class="section">
+      <h3 id="taskSectionTitle">🔥 User Task Dashboard</h3>
+
+      <div class="task-list">
+
+        <div class="task">
+          <h4 id="task1Title">📺 Adsterra Task</h4>
+          <p id="task1Desc">Open Adsterra SmartLink or use banner area below.</p>
+          <div class="task-buttons">
+            <button class="btn btn-primary" onclick="openAdsterraTask()" id="task1Btn">Open Adsterra Task</button>
+            <button class="btn btn-success" onclick="claimTaskReward('adsterra')" id="task1ClaimBtn">Claim Reward</button>
+          </div>
+
+          <div class="ad-box">
+            <div id="adsterraBannerRender">
+              <p id="adsterraBannerPlaceholder">👇 Adsterra Banner Code will appear here after admin save</p>
+            </div>
+          </div>
         </div>
-        
-        <div class="balance-display" style="text-align:center; margin-bottom:20px;">
-          <div class="balance-label">Available Balance</div>
-          <div class="balance-amount">$<span id="withdraw-balance">0.00</span></div>
+
+        <div class="task">
+          <h4 id="task2Title">🌍 Monetag Task</h4>
+          <p id="task2Desc">Open Monetag SmartLink and claim reward after visit.</p>
+          <div class="task-buttons">
+            <button class="btn btn-success" onclick="openMonetagTask()" id="task2Btn">Open Monetag Task</button>
+            <button class="btn btn-primary" onclick="claimTaskReward('monetag')" id="task2ClaimBtn">Claim Reward</button>
+          </div>
+
+          <div class="ad-box">
+            <div id="monetagBannerRender">
+              <p id="monetagBannerPlaceholder">👇 Monetag Banner / Native code will appear here after admin save</p>
+            </div>
+          </div>
         </div>
-        
-        <div class="input-group">
-          <label class="input-label">Withdrawal Amount ($)</label>
-          <input type="number" class="input-3d" id="withdraw-amount" placeholder="Enter amount to withdraw">
+
+        <div class="task">
+          <h4 id="task3Title">🎁 Daily Bonus</h4>
+          <p id="task3Desc">Claim your daily bonus once every 24 hours.</p>
+          <div class="task-buttons">
+            <button class="btn btn-warning" onclick="claimDailyBonus()" id="task3Btn">Claim Bonus</button>
+          </div>
         </div>
-        
-        <div class="input-group">
-          <label class="input-label">Payment Method</label>
-          <select class="input-3d" id="payment-method">
-            <option value="bkash">Bkash</option>
-            <option value="nagad">Nagad</option>
-            <option value="paypal">PayPal</option>
-            <option value="bank">Bank Transfer</option>
+
+        <div class="task">
+          <h4 id="task4Title">👥 Referral Bonus</h4>
+          <p id="task4Desc">Add demo referral and earn bonus coins.</p>
+          <div class="task-buttons">
+            <button class="btn btn-success" onclick="addReferral()" id="task4Btn">Add Referral</button>
+            <button class="btn btn-dark" onclick="copyReferralLink()" id="copyRefBtn">Copy Referral Link</button>
+          </div>
+          <div class="ad-box">
+            <div id="refLinkBox" class="code-preview">https://yourdomain.com/?ref=SAGOR123</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Withdraw + History -->
+    <div class="two-col">
+      <div class="section">
+        <h3 id="withdrawTitle">💰 Withdrawal Request</h3>
+        <div class="form-grid">
+          <select id="method">
+            <option value="Bkash">Bkash</option>
+            <option value="Nagad">Nagad</option>
+            <option value="Rocket">Rocket</option>
+            <option value="Binance">Binance</option>
           </select>
-        </div>
-        
-        <div class="input-group">
-          <label class="input-label">Account Number</label>
-          <input type="text" class="input-3d" id="withdraw-account" placeholder="Enter your account number">
-        </div>
-        
-        <button class="btn-3d btn-success" onclick="withdrawPoints()">
-          <i class="ri-bank-card-fill" style="margin-right:8px;"></i>
-          Request Withdrawal
-        </button>
-        
-        <p style="text-align:center; margin-top:15px; color:var(--text-dim); font-size:14px;">
-          Minimum withdrawal: $5.00 | Processing time: 24-48 hours
-        </p>
-      </div>
-    </div>
 
-    <!-- Refer View -->
-    <div id="refer-view" class="view">
-      <div class="card-3d">
-        <div class="card-title">
-          <i class="ri-user-shared-fill"></i>
-          Refer & Earn
+          <input type="text" id="account" placeholder="Enter account number / wallet ID" />
+          <input type="number" id="amount" placeholder="Enter withdrawal amount (BDT)" />
+
+          <button class="btn btn-success" onclick="submitWithdraw()" id="withdrawBtn">Request Withdraw</button>
+
+          <div id="withdrawMessage"></div>
         </div>
-        
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="stat-value" id="referral-count">0</div>
-            <div class="stat-label">Total Referrals</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value" id="referral-earnings">$0.00</div>
-            <div class="stat-label">Referral Earnings</div>
-          </div>
-        </div>
-        
-        <p style="text-align:center; margin:20px 0; color:var(--text-dim);">
-          Invite friends and earn 20% of their earnings for 30 days!
-        </p>
-        
-        <div class="input-group">
-          <label class="input-label">Your Referral Link</label>
-          <div class="referral-link" id="referral-link">
-            https://t.me/techfisms_bot?start=ref12345
-          </div>
-        </div>
-        
-        <button class="btn-3d" onclick="copyReferralLink()">
-          <i class="ri-file-copy-fill" style="margin-right:8px;"></i>
-          Copy Referral Link
-        </button>
-        
-        <div style="margin-top:20px; padding:15px; background:rgba(16,185,129,0.1); border-radius:12px; border-left:4px solid var(--secondary);">
-          <p style="font-size:14px; color:var(--text-light); margin-bottom:5px;">
-            <i class="ri-lightbulb-flash-fill" style="color:var(--secondary); margin-right:8px;"></i>
-            <strong>Referral Bonus:</strong> Earn $2.00 when your friend completes their first task!
-          </p>
+      </div>
+
+      <div class="section">
+        <h3 id="historyTitle">📜 Claim History</h3>
+        <div class="history-list" id="historyList">
+          <div class="history-item">No history yet.</div>
         </div>
       </div>
     </div>
 
-    <!-- Profile View -->
-    <div id="profile-view" class="view">
-      <div class="card-3d">
-        <div class="card-title">
-          <i class="ri-user-3-fill"></i>
-          Your Profile
+    <!-- Admin Panel -->
+    <div class="section" id="adminPanel" style="display:none;">
+      <h3 id="adminTitle">🛠️ Full HTML Admin Panel</h3>
+
+      <div class="grid stats" style="margin-bottom:16px;">
+        <div class="card stat-card">
+          <h2 id="adminUsers">1</h2>
+          <p id="adminUsersLabel">Total Users</p>
         </div>
-        
-        <div style="text-align:center; margin-bottom:20px;">
-          <div class="user-avatar" style="margin:0 auto 15px;">
-            <img id="profilePhoto" src="https://i.ibb.co/0jqHpnp/profile.png" alt="profile" style="width:100%;height:100%;border-radius:50%;">
-          </div>
-          <h3 id="profileName" style="margin-bottom:5px;">Guest User</h3>
-          <p style="color:var(--text-dim); font-size:14px;">ID: <span id="profileId">@guest</span></p>
+        <div class="card stat-card">
+          <h2 id="adminTasks">0</h2>
+          <p id="adminTasksLabel">Total Tasks</p>
         </div>
-        
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="stat-value" id="total-tasks">0</div>
-            <div class="stat-label">Tasks Completed</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value" id="total-earnings">$0.00</div>
-            <div class="stat-label">Total Earnings</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value" id="member-since">2023</div>
-            <div class="stat-label">Member Since</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value" id="user-level">1</div>
-            <div class="stat-label">User Level</div>
+        <div class="card stat-card">
+          <h2 id="adminWithdraws">0</h2>
+          <p id="adminWithdrawsLabel">Withdraw Requests</p>
+        </div>
+        <div class="card stat-card">
+          <h2 id="adminAds">0</h2>
+          <p id="adminAdsLabel">Active Ads</p>
+        </div>
+      </div>
+
+      <div class="three-col">
+
+        <!-- Reward Settings -->
+        <div class="card">
+          <h3 id="rewardSettingsTitle" style="font-size:18px;">🎯 Reward Settings</h3>
+          <div class="form-grid">
+            <input type="number" id="rewardAdsterra" placeholder="Adsterra reward (coins)" />
+            <input type="number" id="rewardMonetag" placeholder="Monetag reward (coins)" />
+            <input type="number" id="rewardDaily" placeholder="Daily bonus (coins)" />
+            <input type="number" id="rewardReferral" placeholder="Referral bonus (coins)" />
+            <input type="number" id="minWithdraw" placeholder="Minimum withdraw (BDT)" />
+            <input type="number" step="0.01" id="coinRate" placeholder="1 coin = ? BDT" />
+            <button class="btn btn-success" onclick="saveRewardSettings()" id="saveRewardBtn">Save Reward Settings</button>
           </div>
         </div>
-        
-        <div style="margin-top:20px; padding:15px; background:rgba(139,92,246,0.1); border-radius:12px; border-left:4px solid var(--primary);">
-          <p style="font-size:14px; color:var(--text-light);">
-            <i class="ri-award-fill" style="color:var(--primary); margin-right:8px;"></i>
-            <strong>Next Level:</strong> Complete 10 more tasks to reach Level 2 and unlock higher rewards!
-          </p>
+
+        <!-- Ad Settings -->
+        <div class="card">
+          <h3 id="adSettingsTitle" style="font-size:18px;">📢 Ad Settings</h3>
+          <div class="form-grid">
+            <input type="text" id="adsterraLinkInput" placeholder="Adsterra SmartLink URL" />
+            <textarea id="adsterraBannerInput" placeholder="Paste Adsterra Banner / Script code here"></textarea>
+
+            <input type="text" id="monetagLinkInput" placeholder="Monetag SmartLink URL" />
+            <textarea id="monetagBannerInput" placeholder="Paste Monetag Banner / Native / Script code here"></textarea>
+
+            <button class="btn btn-primary" onclick="saveAdSettings()" id="saveAdsBtn">Save Ad Settings</button>
+          </div>
         </div>
+
+        <!-- Site Settings -->
+        <div class="card">
+          <h3 id="siteSettingsTitle" style="font-size:18px;">⚙️ Site Settings</h3>
+          <div class="form-grid">
+            <input type="text" id="siteNameInput" placeholder="Site Name" />
+            <select id="defaultLangInput">
+              <option value="en">English</option>
+              <option value="bn">Bangla</option>
+            </select>
+            <select id="currencyModeInput">
+              <option value="both">Coins + BDT</option>
+              <option value="coins">Coins Only</option>
+              <option value="bdt">BDT Only</option>
+            </select>
+
+            <button class="btn btn-warning" onclick="saveSiteSettings()" id="saveSiteBtn">Save Site Settings</button>
+            <button class="btn btn-danger" onclick="resetAllData()" id="resetAllBtn">Reset All Demo Data</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="two-col" style="margin-top:16px;">
+        <div class="card">
+          <h3 id="withdrawRequestsTitle" style="font-size:18px;">💸 Withdraw Requests</h3>
+          <div class="admin-list" id="adminList">
+            <div class="admin-item">No withdraw requests yet.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 id="adPreviewTitle" style="font-size:18px;">🧾 Saved Ad Preview</h3>
+
+          <div class="ad-box">
+            <strong id="previewAdsterraLabel">Adsterra SmartLink:</strong>
+            <div id="previewAdsterraLink" class="code-preview">Not set</div>
+          </div>
+
+          <div class="ad-box">
+            <strong id="previewMonetagLabel">Monetag SmartLink:</strong>
+            <div id="previewMonetagLink" class="code-preview">Not set</div>
+          </div>
+
+          <div class="ad-box">
+            <strong id="previewBannerLabel">Saved Script Info:</strong>
+            <div id="previewBannerInfo" class="code-preview">No banner code saved yet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Extra Ads Area -->
+    <div class="section">
+      <h3 id="extraAdsTitle">📦 Extra Ad Render Zone</h3>
+
+      <div class="ad-box" style="margin-bottom:12px;">
+        <div id="extraAdsterraRender">
+          <p id="extraAdsterraPlaceholder">👇 Extra Adsterra ad zone</p>
+        </div>
+      </div>
+
+      <div class="ad-box">
+        <div id="extraMonetagRender">
+          <p id="extraMonetagPlaceholder">👇 Extra Monetag ad zone</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer" id="footerText">
+      © 2026 Task Earning Pro | Full HTML Demo by Sagor Vai 😎
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <h3 id="loginModalTitle">Login</h3>
+      <div class="form-grid">
+        <input type="text" id="loginUser" placeholder="Username / Email" />
+        <input type="password" id="loginPass" placeholder="Password" />
+        <button class="btn btn-primary" onclick="demoLogin()" id="loginSubmitBtn">Login Now</button>
+      </div>
+      <div class="close-row">
+        <button class="btn btn-danger" onclick="closeModal('loginModal')" id="closeLoginBtn">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- Footer Navigation -->
-  <div class="footer-nav">
-    <button class="nav-btn active" onclick="showView('task-view')">
-      <div class="nav-icon">
-        <i class="ri-task-fill"></i>
+  <!-- Register Modal -->
+  <div class="modal" id="registerModal">
+    <div class="modal-content">
+      <h3 id="registerModalTitle">Register</h3>
+      <div class="form-grid">
+        <input type="text" id="regName" placeholder="Full Name" />
+        <input type="text" id="regUser" placeholder="Username" />
+        <input type="password" id="regPass" placeholder="Password" />
+        <button class="btn btn-success" onclick="demoRegister()" id="registerSubmitBtn">Create Account</button>
       </div>
-      <span>Tasks</span>
-    </button>
-    <button class="nav-btn" onclick="showView('withdraw-view')">
-      <div class="nav-icon">
-        <i class="ri-wallet-3-fill"></i>
+      <div class="close-row">
+        <button class="btn btn-danger" onclick="closeModal('registerModal')" id="closeRegisterBtn">Close</button>
       </div>
-      <span>Withdraw</span>
-    </button>
-    <button class="nav-btn" onclick="showView('refer-view')">
-      <div class="nav-icon">
-        <i class="ri-user-shared-fill"></i>
-      </div>
-      <span>Refer</span>
-    </button>
-    <button class="nav-btn" onclick="showView('profile-view')">
-      <div class="nav-icon">
-        <i class="ri-user-3-fill"></i>
-      </div>
-      <span>Profile</span>
-    </button>
+    </div>
   </div>
 
-  <!-- Status Message -->
-  <div class="status-message" id="status-message"></div>
-</div>
+  <script>
+    // =========================
+    // STORAGE / DEFAULTS
+    // =========================
+    let coins = parseInt(localStorage.getItem("coins")) || 0;
+    let tasks = parseInt(localStorage.getItem("tasks")) || 0;
+    let refs = parseInt(localStorage.getItem("refs")) || 0;
+    let history = JSON.parse(localStorage.getItem("history")) || [];
+    let withdraws = JSON.parse(localStorage.getItem("withdraws")) || [];
+    let lastDaily = localStorage.getItem("lastDaily") || "";
+    let lang = localStorage.getItem("lang") || "en";
+    let theme = localStorage.getItem("theme") || "dark";
+    let adminVisible = localStorage.getItem("adminVisible") === "true";
 
-<!-- Firebase App -->
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    let settings = JSON.parse(localStorage.getItem("settings")) || {
+      siteName: "Task Earning Pro",
+      defaultLang: "en",
+      currencyMode: "both",
+      rewards: {
+        adsterra: 10,
+        monetag: 15,
+        daily: 12,
+        referral: 20
+      },
+      minWithdraw: 50,
+      coinRate: 0.10,
+      ads: {
+        adsterraLink: "",
+        adsterraBanner: "",
+        monetagLink: "",
+        monetagBanner: ""
+      }
+    };
 
-<script>
-// Firebase Config
-const firebaseConfig = {
-  apiKey: "AIzaSyDemoKey",
-  authDomain: "demo-app.firebaseapp.com",
-  databaseURL: "https://demo-app-default-rtdb.firebaseio.com",
-  projectId: "demo-app",
-  storageBucket: "demo-app.appspot.com",
-  messagingSenderId: "123456789",
-  appId: "1:123456789:web:demo"
-};
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
+    // =========================
+    // LANGUAGE TEXTS
+    // =========================
+    const texts = {
+      en: {
+        appDesc: "Complete tasks, manage ads, earn coins, and use the admin demo panel.",
+        loginBtn: "Login",
+        registerBtn: "Register",
+        langBtn: "বাংলা",
+        themeBtnLight: "Light",
+        themeBtnDark: "Dark",
+        adminBtn: "Admin",
+        noticeText: "⚠️ Full HTML demo with browser-saved admin settings. This is not server-side PHP/MySQL. Ads, rewards, and settings are saved in this browser only.",
+        coinsLabel: "Total Coins",
+        tasksLabel: "Tasks Completed",
+        balanceLabel: "Estimated Balance",
+        refLabel: "Referrals",
+        taskSectionTitle: "🔥 User Task Dashboard",
+        task1Title: "📺 Adsterra Task",
+        task1Desc: "Open Adsterra SmartLink or use banner area below.",
+        task1Btn: "Open Adsterra Task",
+        task1ClaimBtn: "Claim Reward",
+        task2Title: "🌍 Monetag Task",
+        task2Desc: "Open Monetag SmartLink and claim reward after visit.",
+        task2Btn: "Open Monetag Task",
+        task2ClaimBtn: "Claim Reward",
+        task3Title: "🎁 Daily Bonus",
+        task3Desc: "Claim your daily bonus once every 24 hours.",
+        task3Btn: "Claim Bonus",
+        task4Title: "👥 Referral Bonus",
+        task4Desc: "Add demo referral and earn bonus coins.",
+        task4Btn: "Add Referral",
+        copyRefBtn: "Copy Referral Link",
+        withdrawTitle: "💰 Withdrawal Request",
+        withdrawBtn: "Request Withdraw",
+        historyTitle: "📜 Claim History",
+        adminTitle: "🛠️ Full HTML Admin Panel",
+        adminUsersLabel: "Total Users",
+        adminTasksLabel: "Total Tasks",
+        adminWithdrawsLabel: "Withdraw Requests",
+        adminAdsLabel: "Active Ads",
+        rewardSettingsTitle: "🎯 Reward Settings",
+        saveRewardBtn: "Save Reward Settings",
+        adSettingsTitle: "📢 Ad Settings",
+        saveAdsBtn: "Save Ad Settings",
+        siteSettingsTitle: "⚙️ Site Settings",
+        saveSiteBtn: "Save Site Settings",
+        resetAllBtn: "Reset All Demo Data",
+        withdrawRequestsTitle: "💸 Withdraw Requests",
+        adPreviewTitle: "🧾 Saved Ad Preview",
+        previewAdsterraLabel: "Adsterra SmartLink:",
+        previewMonetagLabel: "Monetag SmartLink:",
+        previewBannerLabel: "Saved Script Info:",
+        extraAdsTitle: "📦 Extra Ad Render Zone",
+        footerText: "© 2026 Task Earning Pro | Full HTML Demo by Sagor Vai 😎",
+        loginModalTitle: "Login",
+        loginSubmitBtn: "Login Now",
+        closeLoginBtn: "Close",
+        registerModalTitle: "Register",
+        registerSubmitBtn: "Create Account",
+        closeRegisterBtn: "Close",
+        noHistory: "No history yet.",
+        noWithdraws: "No withdraw requests yet.",
+        adsterraBannerPlaceholder: "👇 Adsterra Banner Code will appear here after admin save",
+        monetagBannerPlaceholder: "👇 Monetag Banner / Native code will appear here after admin save",
+        extraAdsterraPlaceholder: "👇 Extra Adsterra ad zone",
+        extraMonetagPlaceholder: "👇 Extra Monetag ad zone"
+      },
+      bn: {
+        appDesc: "টাস্ক করুন, অ্যাড ম্যানেজ করুন, কয়েন আয় করুন, এবং অ্যাডমিন ডেমো প্যানেল ব্যবহার করুন।",
+        loginBtn: "লগইন",
+        registerBtn: "রেজিস্টার",
+        langBtn: "English",
+        themeBtnLight: "লাইট",
+        themeBtnDark: "ডার্ক",
+        adminBtn: "অ্যাডমিন",
+        noticeText: "⚠️ এটি একটি Full HTML demo যেখানে browser এ settings save হয়। এটা PHP/MySQL real server version না। Ads, rewards, settings এই browser এ save থাকবে।",
+        coinsLabel: "মোট কয়েন",
+        tasksLabel: "সম্পন্ন টাস্ক",
+        balanceLabel: "আনুমানিক ব্যালেন্স",
+        refLabel: "রেফারেল",
+        taskSectionTitle: "🔥 ইউজার টাস্ক ড্যাশবোর্ড",
+        task1Title: "📺 Adsterra টাস্ক",
+        task1Desc: "Adsterra SmartLink ওপেন করুন অথবা নিচের banner area use করুন।",
+        task1Btn: "Adsterra টাস্ক ওপেন",
+        task1ClaimBtn: "রিওয়ার্ড নিন",
+        task2Title: "🌍 Monetag টাস্ক",
+        task2Desc: "Monetag SmartLink ওপেন করে reward claim করুন।",
+        task2Btn: "Monetag টাস্ক ওপেন",
+        task2ClaimBtn: "রিওয়ার্ড নিন",
+        task3Title: "🎁 ডেইলি বোনাস",
+        task3Desc: "প্রতি ২৪ ঘণ্টায় একবার bonus নিন।",
+        task3Btn: "বোনাস নিন",
+        task4Title: "👥 রেফারেল বোনাস",
+        task4Desc: "ডেমো রেফারেল যোগ করে bonus coins নিন।",
+        task4Btn: "রেফারেল যোগ করুন",
+        copyRefBtn: "রেফারেল লিংক কপি",
+        withdrawTitle: "💰 উইথড্র রিকোয়েস্ট",
+        withdrawBtn: "উইথড্র দিন",
+        historyTitle: "📜 ক্লেইম হিস্টোরি",
+        adminTitle: "🛠️ Full HTML অ্যাডমিন প্যানেল",
+        adminUsersLabel: "মোট ইউজার",
+        adminTasksLabel: "মোট টাস্ক",
+        adminWithdrawsLabel: "উইথড্র রিকোয়েস্ট",
+        adminAdsLabel: "একটিভ অ্যাড",
+        rewardSettingsTitle: "🎯 রিওয়ার্ড সেটিংস",
+        saveRewardBtn: "রিওয়ার্ড সেটিংস সেভ",
+        adSettingsTitle: "📢 অ্যাড সেটিংস",
+        saveAdsBtn: "অ্যাড সেটিংস সেভ",
+        siteSettingsTitle: "⚙️ সাইট সেটিংস",
+        saveSiteBtn: "সাইট সেটিংস সেভ",
+        resetAllBtn: "সব ডেমো ডাটা রিসেট",
+        withdrawRequestsTitle: "💸 উইথড্র রিকোয়েস্টসমূহ",
+        adPreviewTitle: "🧾 সেভ করা অ্যাড প্রিভিউ",
+        previewAdsterraLabel: "Adsterra SmartLink:",
+        previewMonetagLabel: "Monetag SmartLink:",
+        previewBannerLabel: "সেভ করা স্ক্রিপ্ট তথ্য:",
+        extraAdsTitle: "📦 এক্সট্রা অ্যাড রেন্ডার জোন",
+        footerText: "© 2026 টাস্ক আর্নিং প্রো | Full HTML Demo by Sagor Vai 😎",
+        loginModalTitle: "লগইন",
+        loginSubmitBtn: "এখন লগইন করুন",
+        closeLoginBtn: "বন্ধ করুন",
+        registerModalTitle: "রেজিস্টার",
+        registerSubmitBtn: "অ্যাকাউন্ট তৈরি করুন",
+        closeRegisterBtn: "বন্ধ করুন",
+        noHistory: "এখনও কোনো হিস্টোরি নেই।",
+        noWithdraws: "এখনও কোনো উইথড্র রিকোয়েস্ট নেই।",
+        adsterraBannerPlaceholder: "👇 Admin save করার পর এখানে Adsterra banner code দেখা যাবে",
+        monetagBannerPlaceholder: "👇 Admin save করার পর এখানে Monetag banner / native code দেখা যাবে",
+        extraAdsterraPlaceholder: "👇 Extra Adsterra ad zone",
+        extraMonetagPlaceholder: "👇 Extra Monetag ad zone"
+      }
+    };
 
-// Demo User ID
-const demoUserId = "user1";
-
-// Initialize User Data
-function initUser(){
-  db.ref("users/"+demoUserId).once("value").then(snapshot=>{
-    let data = snapshot.val();
-    if(!data){
-      data = {
-        name:"MD Sobuj",
-        id:"@Sobuj_boy_T1",
-        balance:0,
-        photo:"https://i.ibb.co/0jqHpnp/profile.png",
-        history:[],
-        tasksCompleted:0,
-        totalEarnings:0,
-        referrals:0,
-        referralEarnings:0,
-        memberSince:2023,
-        level:1
-      };
-      db.ref("users/"+demoUserId).set(data);
+    // =========================
+    // HELPERS
+    // =========================
+    function saveAll() {
+      localStorage.setItem("coins", coins);
+      localStorage.setItem("tasks", tasks);
+      localStorage.setItem("refs", refs);
+      localStorage.setItem("history", JSON.stringify(history));
+      localStorage.setItem("withdraws", JSON.stringify(withdraws));
+      localStorage.setItem("lastDaily", lastDaily);
+      localStorage.setItem("lang", lang);
+      localStorage.setItem("theme", theme);
+      localStorage.setItem("adminVisible", adminVisible);
+      localStorage.setItem("settings", JSON.stringify(settings));
     }
-    updateUI(data);
-  });
-}
 
-// Update UI
-function updateUI(data){
-  document.getElementById("username").innerText = data.name;
-  document.getElementById("userid").innerText = data.id;
-  document.getElementById("balance").innerText = data.balance.toFixed(2);
-  document.getElementById("profileName").innerText = data.name;
-  document.getElementById("profileId").innerText = data.id;
-  document.getElementById("userPhoto").src = data.photo;
-  document.getElementById("profilePhoto").src = data.photo;
-  
-  // Update withdraw view
-  document.getElementById("withdraw-balance").innerText = data.balance.toFixed(2);
-  
-  // Update profile view
-  document.getElementById("total-tasks").innerText = data.tasksCompleted;
-  document.getElementById("total-earnings").innerText = data.totalEarnings.toFixed(2);
-  document.getElementById("member-since").innerText = data.memberSince;
-  document.getElementById("user-level").innerText = data.level;
-  
-  // Update refer view
-  document.getElementById("referral-count").innerText = data.referrals;
-  document.getElementById("referral-earnings").innerText = data.referralEarnings.toFixed(2);
-}
-
-// Add Balance and Save
-function addBalance(amount, desc, taskType = "task"){
-  db.ref("users/"+demoUserId).once("value").then(snapshot=>{
-    let data = snapshot.val();
-    data.balance += amount;
-    data.totalEarnings += amount;
-    
-    if(taskType === "task") {
-      data.tasksCompleted += 1;
+    function showAlert(msg) {
+      alert(msg);
     }
-    
-    let entry = `+${amount}$ ${desc}`;
-    data.history.push(entry);
-    db.ref("users/"+demoUserId).set(data);
-    updateUI(data);
-  });
-}
 
-// Withdraw
-function withdrawPoints(){
-  let amount = parseFloat(document.getElementById("withdraw-amount").value);
-  let method = document.getElementById("payment-method").value;
-  let account = document.getElementById("withdraw-account").value;
-  
-  if(!amount || amount <= 0){
-    showStatus("Please enter a valid amount", "error");
-    return;
-  }
-  
-  if(amount < 5){
-    showStatus("Minimum withdrawal is $5.00", "error");
-    return;
-  }
-  
-  if(!account){
-    showStatus("Please enter your account number", "error");
-    return;
-  }
-  
-  db.ref("users/"+demoUserId).once("value").then(snapshot=>{
-    let data = snapshot.val();
-    if(amount > data.balance){
-      showStatus("Insufficient balance", "error");
-      return;
+    function getBalance() {
+      return coins * settings.coinRate;
     }
-    
-    data.balance -= amount;
-    let entry = `-${amount}$ Withdrawal to ${method} (${account})`;
-    data.history.push(entry);
-    db.ref("users/"+demoUserId).set(data);
-    updateUI(data);
-    
-    document.getElementById("withdraw-amount").value = "";
-    document.getElementById("withdraw-account").value = "";
-    
-    showStatus(`Withdrawal request of $${amount} sent successfully!`, "success");
-  });
-}
 
-// Complete Task
-function completeTask(type){
-  let amount = 0;
-  let desc = "";
-  
-  switch(type) {
-    case 'ad':
-      amount = 0.50;
-      desc = "Advertisement watched";
-      break;
-    case 'telegram':
-      amount = 1.00;
-      desc = "Telegram channel joined";
-      break;
-    case 'survey':
-      amount = 2.00;
-      desc = "Survey completed";
-      break;
-  }
-  
-  if(typeof show_9804827 !== "undefined"){
-    show_9804827().then(() => {
-      addBalance(amount, desc);
-      showStatus(`Task completed! +$${amount} added to your balance`, "success");
-    }).catch(err => {
-      console.error("Ad error:", err);
-      showStatus("Failed to load ad. Please try again.", "error");
-    });
-  } else {
-    // Fallback for testing
-    addBalance(amount, desc);
-    showStatus(`Task completed! +$${amount} added to your balance`, "success");
-  }
-}
+    function formatMoney(amount) {
+      return "৳" + amount.toFixed(2);
+    }
 
-// Copy Referral Link
-function copyReferralLink(){
-  const referralLink = document.getElementById("referral-link").textContent;
-  navigator.clipboard.writeText(referralLink).then(() => {
-    showStatus("Referral link copied to clipboard!", "success");
-  }).catch(err => {
-    console.error("Failed to copy: ", err);
-    showStatus("Failed to copy referral link.", "error");
-  });
-}
+    function addHistory(text) {
+      history.unshift({
+        text,
+        time: new Date().toLocaleString()
+      });
+      if (history.length > 30) history = history.slice(0, 30);
+      saveAll();
+      renderHistory();
+    }
 
-// View Management
-function showView(viewId){
-  // Hide all views
-  document.querySelectorAll('.view').forEach(view => {
-    view.style.display = 'none';
-  });
-  
-  // Show selected view
-  document.getElementById(viewId).style.display = 'block';
-  
-  // Update active nav button
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.classList.remove('active');
-  });
-  
-  // Set the active button based on view
-  const activeBtnMap = {
-    'task-view': 0,
-    'withdraw-view': 1,
-    'refer-view': 2,
-    'profile-view': 3
-  };
-  
-  document.querySelectorAll('.nav-btn')[activeBtnMap[viewId]].classList.add('active');
-}
+    function updateStats() {
+      document.getElementById("userCoins").innerText = coins;
+      document.getElementById("taskDone").innerText = tasks;
 
-// Show Status Message
-function showStatus(message, type){
-  const statusEl = document.getElementById('status-message');
-  statusEl.textContent = message;
-  statusEl.className = `status-message status-${type}`;
-  
-  setTimeout(() => {
-    statusEl.style.display = 'none';
-  }, 4000);
-}
+      // Currency mode
+      if (settings.currencyMode === "coins") {
+        document.getElementById("userBalance").innerText = coins + " Coins";
+      } else if (settings.currencyMode === "bdt") {
+        document.getElementById("userBalance").innerText = formatMoney(getBalance());
+      } else {
+        document.getElementById("userBalance").innerText = `${coins} Coins | ${formatMoney(getBalance())}`;
+      }
 
-// Initialize
-initUser();
-</script>
+      document.getElementById("refCount").innerText = refs;
 
-<!-- Monetag Script -->
-<script src="//libtl.com/sdk.js" data-zone="9804827" data-sdk="show_9804827"></script>
+      document.getElementById("adminUsers").innerText = 1 + refs;
+      document.getElementById("adminTasks").innerText = tasks;
+      document.getElementById("adminWithdraws").innerText = withdraws.length;
+
+      let activeAds = 0;
+      if (settings.ads.adsterraLink) activeAds++;
+      if (settings.ads.adsterraBanner) activeAds++;
+      if (settings.ads.monetagLink) activeAds++;
+      if (settings.ads.monetagBanner) activeAds++;
+      document.getElementById("adminAds").innerText = activeAds;
+    }
+
+    function renderHistory() {
+      const box = document.getElementById("historyList");
+      const t = texts[lang];
+
+      if (history.length === 0) {
+        box.innerHTML = `<div class="history-item">${t.noHistory}</div>`;
+        return;
+      }
+
+      box.innerHTML = history.map(item => `
+        <div class="history-item">
+          <strong>${item.text}</strong><br>
+          <small style="color:var(--muted)">${item.time}</small>
+        </div>
+      `).join("");
+    }
+
+    function renderWithdraws() {
+      const box = document.getElementById("adminList");
+      const t = texts[lang];
+
+      if (withdraws.length === 0) {
+        box.innerHTML = `<div class="admin-item">${t.noWithdraws}</div>`;
+        return;
+      }
+
+      box.innerHTML = withdraws.map((w, i) => `
+        <div class="admin-item">
+          <strong>#${i + 1}</strong> | ${w.method} | ${w.account} | ${formatMoney(w.amount)}
+          <span class="badge badge-warning">Pending</span>
+          <div class="small">${w.date}</div>
+        </div>
+      `).join("");
+    }
+
+    function applyTheme() {
+      if (theme === "light") document.body.classList.add("light");
+      else document.body.classList.remove("light");
+
+      const t = texts[lang];
+      document.getElementById("themeBtn").innerText = theme === "dark" ? t.themeBtnLight : t.themeBtnDark;
+    }
+
+    function applyLanguage() {
+      const t = texts[lang];
+
+      document.getElementById("appTitle").innerText = "💸 " + settings.siteName;
+      document.getElementById("appDesc").innerText = t.appDesc;
+      document.getElementById("loginBtn").innerText = t.loginBtn;
+      document.getElementById("registerBtn").innerText = t.registerBtn;
+      document.getElementById("langBtn").innerText = t.langBtn;
+      document.getElementById("adminBtn").innerText = t.adminBtn;
+      document.getElementById("noticeText").innerText = t.noticeText;
+
+      document.getElementById("coinsLabel").innerText = t.coinsLabel;
+      document.getElementById("tasksLabel").innerText = t.tasksLabel;
+      document.getElementById("balanceLabel").innerText = t.balanceLabel;
+      document.getElementById("refLabel").innerText = t.refLabel;
+
+      document.getElementById("taskSectionTitle").innerText = t.taskSectionTitle;
+      document.getElementById("task1Title").innerText = t.task1Title;
+      document.getElementById("task1Desc").innerText = t.task1Desc;
+      document.getElementById("task1Btn").innerText = t.task1Btn;
+      document.getElementById("task1ClaimBtn").innerText = t.task1ClaimBtn;
+
+      document.getElementById("task2Title").innerText = t.task2Title;
+      document.getElementById("task2Desc").innerText = t.task2Desc;
+      document.getElementById("task2Btn").innerText = t.task2Btn;
+      document.getElementById("task2ClaimBtn").innerText = t.task2ClaimBtn;
+
+      document.getElementById("task3Title").innerText = t.task3Title;
+      document.getElementById("task3Desc").innerText = t.task3Desc;
+      document.getElementById("task3Btn").innerText = t.task3Btn;
+
+      document.getElementById("task4Title").innerText = t.task4Title;
+      document.getElementById("task4Desc").innerText = t.task4Desc;
+      document.getElementById("task4Btn").innerText = t.task4Btn;
+      document.getElementById("copyRefBtn").innerText = t.copyRefBtn;
+
+      document.getElementById("withdrawTitle").innerText = t.withdrawTitle;
+      document.getElementById("withdrawBtn").innerText = t.withdrawBtn;
+      document.getElementById("historyTitle").innerText = t.historyTitle;
+
+      document.getElementById("adminTitle").innerText = t.adminTitle;
+      document.getElementById("adminUsersLabel").innerText = t.adminUsersLabel;
+      document.getElementById("adminTasksLabel").innerText = t.adminTasksLabel;
+      document.getElementById("adminWithdrawsLabel").innerText = t.adminWithdrawsLabel;
+      document.getElementById("adminAdsLabel").innerText = t.adminAdsLabel;
+
+      document.getElementById("rewardSettingsTitle").innerText = t.rewardSettingsTitle;
+      document.getElementById("saveRewardBtn").innerText = t.saveRewardBtn;
+
+      document.getElementById("adSettingsTitle").innerText = t.adSettingsTitle;
+      document.getElementById("saveAdsBtn").innerText = t.saveAdsBtn;
+
+      document.getElementById("siteSettingsTitle").innerText = t.siteSettingsTitle;
+      document.getElementById("saveSiteBtn").innerText = t.saveSiteBtn;
+      document.getElementById("resetAllBtn").innerText = t.resetAllBtn;
+
+      document.getElementById("withdrawRequestsTitle").innerText = t.withdrawRequestsTitle;
+      document.getElementById("adPreviewTitle").innerText = t.adPreviewTitle;
+      document.getElementById("previewAdsterraLabel").innerText = t.previewAdsterraLabel;
+      document.getElementById("previewMonetagLabel").innerText = t.previewMonetagLabel;
+      document.getElementById("previewBannerLabel").innerText = t.previewBannerLabel;
+
+      document.getElementById("extraAdsTitle").innerText = t.extraAdsTitle;
+      document.getElementById("footerText").innerText = `© 2026 ${settings.siteName} | Full HTML Demo by Sagor Vai 😎`;
+
+      document.getElementById("loginModalTitle").innerText = t.loginModalTitle;
+      document.getElementById("loginSubmitBtn").innerText = t.loginSubmitBtn;
+      document.getElementById("closeLoginBtn").innerText = t.closeLoginBtn;
+
+      document.getElementById("registerModalTitle").innerText = t.registerModalTitle;
+      document.getElementById("registerSubmitBtn").innerText = t.registerSubmitBtn;
+      document.getElementById("closeRegisterBtn").innerText = t.closeRegisterBtn;
+
+      document.getElementById("adsterraBannerPlaceholder").innerText = t.adsterraBannerPlaceholder;
+      document.getElementById("monetagBannerPlaceholder").innerText = t.monetagBannerPlaceholder;
+      document.getElementById("extraAdsterraPlaceholder").innerText = t.extraAdsterraPlaceholder;
+      document.getElementById("extraMonetagPlaceholder").innerText = t.extraMonetagPlaceholder;
+
+      // placeholders
+      document.getElementById("account").placeholder = lang === "en" ? "Enter account number / wallet ID" : "অ্যাকাউন্ট নাম্বার / ওয়ালেট আইডি লিখুন";
+      document.getElementById("amount").placeholder = lang === "en" ? "Enter withdrawal amount (BDT)" : "উইথড্র এমাউন্ট লিখুন (BDT)";
+
+      document.getElementById("rewardAdsterra").placeholder = lang === "en" ? "Adsterra reward (coins)" : "Adsterra reward (coins)";
+      document.getElementById("rewardMonetag").placeholder = lang === "en" ? "Monetag reward (coins)" : "Monetag reward (coins)";
+      document.getElementById("rewardDaily").placeholder = lang === "en" ? "Daily bonus (coins)" : "Daily bonus (coins)";
+      document.getElementById("rewardReferral").placeholder = lang === "en" ? "Referral bonus (coins)" : "Referral bonus (coins)";
+      document.getElementById("minWithdraw").placeholder = lang === "en" ? "Minimum withdraw (BDT)" : "Minimum withdraw (BDT)";
+      document.getElementById("coinRate").placeholder = lang === "en" ? "1 coin = ? BDT" : "1 coin = ? BDT";
+
+      document.getElementById("adsterraLinkInput").placeholder = lang === "en" ? "Adsterra SmartLink URL" : "Adsterra SmartLink URL";
+      document.getElementById("adsterraBannerInput").placeholder = lang === "en" ? "Paste Adsterra Banner / Script code here" : "এখানে Adsterra banner / script code দিন";
+      document.getElementById("monetagLinkInput").placeholder = lang === "en" ? "Monetag SmartLink URL" : "Monetag SmartLink URL";
+      document.getElementById("monetagBannerInput").placeholder = lang === "en" ? "Paste Monetag Banner / Native / Script code here" : "এখানে Monetag banner / native / script code দিন";
+
+      document.getElementById("siteNameInput").placeholder = lang === "en" ? "Site Name" : "সাইটের নাম";
+      document.getElementById("loginUser").placeholder = lang === "en" ? "Username / Email" : "ইউজারনেম / ইমেইল";
+      document.getElementById("loginPass").placeholder = lang === "en" ? "Password" : "পাসওয়ার্ড";
+      document.getElementById("regName").placeholder = lang === "en" ? "Full Name" : "পুরো নাম";
+      document.getElementById("regUser").placeholder = lang === "en" ? "Username" : "ইউজারনেম";
+      document.getElementById("regPass").placeholder = lang === "en" ? "Password" : "পাসওয়ার্ড";
+
+      renderHistory();
+      renderWithdraws();
+      applyTheme();
+    }
+
+    function fillAdminFields() {
+      document.getElementById("rewardAdsterra").value = settings.rewards.adsterra;
+      document.getElementById("rewardMonetag").value = settings.rewards.monetag;
+      document.getElementById("rewardDaily").value = settings.rewards.daily;
+      document.getElementById("rewardReferral").value = settings.rewards.referral;
+      document.getElementById("minWithdraw").value = settings.minWithdraw;
+      document.getElementById("coinRate").value = settings.coinRate;
+
+      document.getElementById("adsterraLinkInput").value = settings.ads.adsterraLink;
+      document.getElementById("adsterraBannerInput").value = settings.ads.adsterraBanner;
+      document.getElementById("monetagLinkInput").value = settings.ads.monetagLink;
+      document.getElementById("monetagBannerInput").value = settings.ads.monetagBanner;
+
+      document.getElementById("siteNameInput").value = settings.siteName;
+      document.getElementById("defaultLangInput").value = settings.defaultLang;
+      document.getElementById("currencyModeInput").value = settings.currencyMode;
+    }
+
+    function updateAdPreview() {
+      document.getElementById("previewAdsterraLink").innerText = settings.ads.adsterraLink || "Not set";
+      document.getElementById("previewMonetagLink").innerText = settings.ads.monetagLink || "Not set";
+
+      let info = [];
+      if (settings.ads.adsterraBanner) info.push("Adsterra banner code saved");
+      if (settings.ads.monetagBanner) info.push("Monetag banner code saved");
+      document.getElementById("previewBannerInfo").innerText = info.length ? info.join(" | ") : "No banner code saved yet.";
+    }
+
+    function renderAdZones() {
+      const adsterraRender = document.getElementById("adsterraBannerRender");
+      const monetagRender = document.getElementById("monetagBannerRender");
+      const extraAdsterraRender = document.getElementById("extraAdsterraRender");
+      const extraMonetagRender = document.getElementById("extraMonetagRender");
+
+      const t = texts[lang];
+
+      if (settings.ads.adsterraBanner.trim()) {
+        adsterraRender.innerHTML = settings.ads.adsterraBanner;
+        extraAdsterraRender.innerHTML = settings.ads.adsterraBanner;
+      } else {
+        adsterraRender.innerHTML = `<p id="adsterraBannerPlaceholder">${t.adsterraBannerPlaceholder}</p>`;
+        extraAdsterraRender.innerHTML = `<p id="extraAdsterraPlaceholder">${t.extraAdsterraPlaceholder}</p>`;
+      }
+
+      if (settings.ads.monetagBanner.trim()) {
+        monetagRender.innerHTML = settings.ads.monetagBanner;
+        extraMonetagRender.innerHTML = settings.ads.monetagBanner;
+      } else {
+        monetagRender.innerHTML = `<p id="monetagBannerPlaceholder">${t.monetagBannerPlaceholder}</p>`;
+        extraMonetagRender.innerHTML = `<p id="extraMonetagPlaceholder">${t.extraMonetagPlaceholder}</p>`;
+      }
+    }
+
+    // =========================
+    // USER FEATURES
+    // =========================
+    function openAdsterraTask() {
+      if (!settings.ads.adsterraLink) {
+        showAlert(lang === "en" ? "❌ Adsterra SmartLink not added by admin yet." : "❌ Admin এখনও Adsterra SmartLink দেয়নি।");
+        return;
+      }
+      window.open(settings.ads.adsterraLink, "_blank");
+    }
+
+    function openMonetagTask() {
+      if (!settings.ads.monetagLink) {
+        showAlert(lang === "en" ? "❌ Monetag SmartLink not added by admin yet." : "❌ Admin এখনও Monetag SmartLink দেয়নি।");
+        return;
+      }
+      window.open(settings.ads.monetagLink, "_blank");
+    }
+
+    function claimTaskReward(type) {
+      let reward = 0;
+      let label = "";
+
+      if (type === "adsterra") {
+        reward = settings.rewards.adsterra;
+        label = "Adsterra";
+      } else {
+        reward = settings.rewards.monetag;
+        label = "Monetag";
+      }
+
+      coins += reward;
+      tasks += 1;
+      updateStats();
+      saveAll();
+      addHistory(`${label} +${reward} coins`);
+      showAlert(lang === "en" ? `✅ Reward claimed! +${reward} coins` : `✅ রিওয়ার্ড নেওয়া হয়েছে! +${reward} কয়েন`);
+    }
+
+    function claimDailyBonus() {
+      const today = new Date().toDateString();
+
+      if (lastDaily === today) {
+        showAlert(lang === "en" ? "⏳ You already claimed today's daily bonus." : "⏳ আজকের ডেইলি বোনাস আগে থেকেই নেওয়া হয়েছে।");
+        return;
+      }
+
+      lastDaily = today;
+      coins += settings.rewards.daily;
+      tasks += 1;
+
+      updateStats();
+      saveAll();
+      addHistory(`Daily Bonus +${settings.rewards.daily} coins`);
+      showAlert(lang === "en" ? `🎁 Daily bonus claimed! +${settings.rewards.daily} coins` : `🎁 ডেইলি বোনাস নেওয়া হয়েছে! +${settings.rewards.daily} কয়েন`);
+    }
+
+    function addReferral() {
+      refs += 1;
+      coins += settings.rewards.referral;
+
+      updateStats();
+      saveAll();
+      addHistory(`Referral +${settings.rewards.referral} coins`);
+      showAlert(lang === "en" ? `👥 Referral added! +${settings.rewards.referral} coins` : `👥 রেফারেল যোগ হয়েছে! +${settings.rewards.referral} কয়েন`);
+    }
+
+    function copyReferralLink() {
+      const text = document.getElementById("refLinkBox").innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        showAlert(lang === "en" ? "🔗 Referral link copied!" : "🔗 রেফারেল লিংক কপি হয়েছে!");
+      }).catch(() => {
+        showAlert(lang === "en" ? "❌ Copy failed." : "❌ কপি হয়নি।");
+      });
+    }
+
+    function submitWithdraw() {
+      const method = document.getElementById("method").value;
+      const account = document.getElementById("account").value.trim();
+      const amount = parseFloat(document.getElementById("amount").value);
+      const box = document.getElementById("withdrawMessage");
+
+      if (!account) {
+        box.innerHTML = `<div class="error-box">${lang === "en" ? "❌ Please enter account number / wallet ID." : "❌ অ্যাকাউন্ট নাম্বার / ওয়ালেট আইডি লিখুন।"}</div>`;
+        return;
+      }
+
+      if (!amount || amount <= 0) {
+        box.innerHTML = `<div class="error-box">${lang === "en" ? "❌ Please enter valid amount." : "❌ সঠিক এমাউন্ট লিখুন।"}</div>`;
+        return;
+      }
+
+      if (amount < settings.minWithdraw) {
+        box.innerHTML = `<div class="error-box">${lang === "en" ? `❌ Minimum withdraw is ${settings.minWithdraw} BDT.` : `❌ সর্বনিম্ন উইথড্র ${settings.minWithdraw} টাকা।`}</div>`;
+        return;
+      }
+
+      if (amount > getBalance()) {
+        box.innerHTML = `<div class="error-box">${lang === "en" ? "❌ Insufficient balance." : "❌ পর্যাপ্ত ব্যালেন্স নেই।"}</div>`;
+        return;
+      }
+
+      const deductCoins = Math.ceil(amount / settings.coinRate);
+      coins -= deductCoins;
+      tasks += 1;
+
+      withdraws.unshift({
+        method,
+        account,
+        amount,
+        date: new Date().toLocaleString()
+      });
+
+      updateStats();
+      saveAll();
+      renderWithdraws();
+      addHistory(`Withdraw Request ${formatMoney(amount)}`);
+
+      box.innerHTML = `<div class="success-box">${lang === "en" ? "✅ Withdraw request submitted successfully!" : "✅ উইথড্র রিকোয়েস্ট সফলভাবে জমা হয়েছে!"}</div>`;
+
+      document.getElementById("account").value = "";
+      document.getElementById("amount").value = "";
+    }
+
+    // =========================
+    // ADMIN FEATURES
+    // =========================
+    function toggleAdminPanel() {
+      adminVisible = !adminVisible;
+      document.getElementById("adminPanel").style.display = adminVisible ? "block" : "none";
+      saveAll();
+    }
+
+    function saveRewardSettings() {
+      const adsterra = parseInt(document.getElementById("rewardAdsterra").value) || settings.rewards.adsterra;
+      const monetag = parseInt(document.getElementById("rewardMonetag").value) || settings.rewards.monetag;
+      const daily = parseInt(document.getElementById("rewardDaily").value) || settings.rewards.daily;
+      const referral = parseInt(document.getElementById("rewardReferral").value) || settings.rewards.referral;
+      const minWithdraw = parseFloat(document.getElementById("minWithdraw").value) || settings.minWithdraw;
+      const coinRate = parseFloat(document.getElementById("coinRate").value) || settings.coinRate;
+
+      settings.rewards.adsterra = adsterra;
+      settings.rewards.monetag = monetag;
+      settings.rewards.daily = daily;
+      settings.rewards.referral = referral;
+      settings.minWithdraw = minWithdraw;
+      settings.coinRate = coinRate;
+
+      saveAll();
+      updateStats();
+      showAlert(lang === "en" ? "✅ Reward settings saved." : "✅ রিওয়ার্ড সেটিংস সেভ হয়েছে।");
+    }
+
+    function saveAdSettings() {
+      settings.ads.adsterraLink = document.getElementById("adsterraLinkInput").value.trim();
+      settings.ads.adsterraBanner = document.getElementById("adsterraBannerInput").value.trim();
+      settings.ads.monetagLink = document.getElementById("monetagLinkInput").value.trim();
+      settings.ads.monetagBanner = document.getElementById("monetagBannerInput").value.trim();
+
+      saveAll();
+      updateStats();
+      updateAdPreview();
+      renderAdZones();
+
+      showAlert(lang === "en" ? "✅ Ad settings saved in browser successfully." : "✅ অ্যাড সেটিংস browser এ সেভ হয়েছে।");
+    }
+
+    function saveSiteSettings() {
+      const siteName = document.getElementById("siteNameInput").value.trim() || settings.siteName;
+      const defaultLang = document.getElementById("defaultLangInput").value;
+      const currencyMode = document.getElementById("currencyModeInput").value;
+
+      settings.siteName = siteName;
+      settings.defaultLang = defaultLang;
+      settings.currencyMode = currencyMode;
+
+      lang = defaultLang;
+
+      saveAll();
+      updateStats();
+      applyLanguage();
+
+      showAlert(lang === "en" ? "✅ Site settings saved." : "✅ সাইট সেটিংস সেভ হয়েছে।");
+    }
+
+    function resetAllData() {
+      const ok = confirm(lang === "en" ? "Are you sure you want to reset ALL demo data?" : "আপনি কি সব ডেমো ডাটা রিসেট করতে চান?");
+      if (!ok) return;
+
+      localStorage.clear();
+      location.reload();
+    }
+
+    // =========================
+    // DEMO LOGIN/REGISTER
+    // =========================
+    function openModal(id) {
+      document.getElementById(id).style.display = "flex";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = "none";
+    }
+
+    function demoLogin() {
+      const user = document.getElementById("loginUser").value.trim();
+      const pass = document.getElementById("loginPass").value.trim();
+
+      if (!user || !pass) {
+        showAlert(lang === "en" ? "❌ Please fill all login fields." : "❌ লগইনের সব ঘর পূরণ করুন।");
+        return;
+      }
+
+      closeModal("loginModal");
+      showAlert(lang === "en" ? "✅ Demo login successful!" : "✅ ডেমো লগইন সফল!");
+    }
+
+    function demoRegister() {
+      const name = document.getElementById("regName").value.trim();
+      const user = document.getElementById("regUser").value.trim();
+      const pass = document.getElementById("regPass").value.trim();
+
+      if (!name || !user || !pass) {
+        showAlert(lang === "en" ? "❌ Please fill all register fields." : "❌ রেজিস্টারের সব ঘর পূরণ করুন।");
+        return;
+      }
+
+      closeModal("registerModal");
+      showAlert(lang === "en" ? "✅ Demo account created successfully!" : "✅ ডেমো অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে!");
+    }
+
+    window.onclick = function(e) {
+      const loginModal = document.getElementById("loginModal");
+      const registerModal = document.getElementById("registerModal");
+
+      if (e.target === loginModal) closeModal("loginModal");
+      if (e.target === registerModal) closeModal("registerModal");
+    }
+
+    function toggleLanguage() {
+      lang = lang === "en" ? "bn" : "en";
+      saveAll();
+      applyLanguage();
+    }
+
+    function toggleTheme() {
+      theme = theme === "dark" ? "light" : "dark";
+      saveAll();
+      applyTheme();
+    }
+
+    // =========================
+    // INIT
+    // =========================
+    function init() {
+      document.getElementById("adminPanel").style.display = adminVisible ? "block" : "none";
+      fillAdminFields();
+      updateStats();
+      updateAdPreview();
+      renderAdZones();
+      renderHistory();
+      renderWithdraws();
+      applyLanguage();
+      applyTheme();
+    }
+
+    init();
+  </script>
 </body>
 </html>
